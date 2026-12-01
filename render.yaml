@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: pixel-town
+    runtime: python
+    plan: starter
+    buildCommand: python -m py_compile server.py
+    startCommand: python server.py
+    healthCheckPath: /health
+    disk:
+      name: pixel-art-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PIXEL_DB
+        value: /var/data/town.db
+      - key: PIXEL_ROOM
+        sync: false
+      - key: PIXEL_ADMIN
+        generateValue: true
